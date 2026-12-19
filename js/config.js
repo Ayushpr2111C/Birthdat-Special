@@ -78,7 +78,7 @@ window.BIRTHDAY_CONFIG = {
     lockSubtitle:     "two little numbers open your surprise",
     lockError:        "Not quite, my love. Try once more.",
     candleTitle:      "HAPPY BIRTHDAY!",
-    candleSubtitle:   "Here's to you, and to every beautiful thing this year is about to bring.",
+    candleSubtitle:   "BEST FCKIN NORMAL PERSON!!!",
     candleButton:     "Continue",
     introMessage:     "Wishing you a day full of warm hugs, loud laughter and every little thing that makes you smile. Today is all about you, and I made this just to say it properly.",
     introButton:      "Open your card",
