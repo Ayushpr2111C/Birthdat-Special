@@ -31,7 +31,7 @@ html, body { height: 100%; margin: 0; }
 body {
   background: var(--ivory);
   color: var(--ink);
-  font-family: 'Oswald', sans-serif;
+  font-family: 'Emilys Candy', cursive;
   font-size: 18px;
   line-height: 1.45;
   overflow: hidden;
