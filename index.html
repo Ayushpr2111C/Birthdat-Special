@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="description" content="A little birthday surprise.">
+<meta name="theme-color" content="#fbf6ee">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Fredoka:wght@600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="seal">
+
+<!-- Hidden SVG library: flower symbols are injected here by art.js -->
+<svg id="svg-lib" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs></defs></svg>
+
+<!-- Drifting petals and butterflies (visible on some scenes only) -->
+<div id="ambient" aria-hidden="true"></div>
+
+<main id="stage">
+
+  <!-- 1. THE SEALED LETTER -->
+  <section class="scene scene--seal" id="scene-seal" aria-label="A sealed letter">
+    <div class="envelope" aria-hidden="true">
+      <svg class="env-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0 0 L50 54 L100 0"/>
+        <path d="M0 100 L38 58"/>
+        <path d="M100 100 L62 58"/>
+      </svg>
+      <div class="env-flap"></div>
+      <div class="env-light"></div>
+    </div>
+    <div class="seal-wrap" id="seal-wrap">
+      <button class="seal" id="seal-btn" type="button" aria-label="Break the wax seal to open your letter">
+        <span class="seal__pulse" aria-hidden="true"></span>
+        <span class="seal__art" id="seal-art"></span>
+      </button>
+      <p class="seal-caption" data-text="sealCaption"></p>
+    </div>
+  </section>
+
+  <!-- 2. PINK BLOSSOM -->
+  <section class="scene scene--blossom" id="scene-blossom" aria-label="Touch the blossom">
+    <p class="blossom-prompt" data-text="blossomPrompt"></p>
+    <button class="blossom-btn" id="blossom-btn" type="button" aria-label="Touch the blossom">
+      <span class="blossom-btn__glow" aria-hidden="true"></span>
+      <span class="blossom-btn__art" id="blossom-art" aria-hidden="true"></span>
+    </button>
+    <div class="bloom-layer" id="bloom-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- 3. SECRET CODE -->
+  <section class="scene scene--lock" id="scene-lock" aria-label="Secret code">
+    <div class="lock">
+      <span class="lock__blossom" id="lock-blossom" aria-hidden="true"></span>
+      <h2 class="lock__title" id="lock-title" tabindex="-1" data-text="lockTitle"></h2>
+      <p class="lock__sub" data-text="lockSubtitle"></p>
+      <div class="dots" id="dots" role="img" aria-label="Code entry"></div>
+      <p class="lock__error" id="lock-error" role="alert" aria-live="assertive"></p>
+      <div class="keypad" id="keypad" role="group" aria-label="Number pad">
+        <button type="button" class="key" data-key="1" aria-label="1">1</button>
+        <button type="button" class="key" data-key="2" aria-label="2">2</button>
+        <button type="button" class="key" data-key="3" aria-label="3">3</button>
+        <button type="button" class="key" data-key="4" aria-label="4">4</button>
+        <button type="button" class="key" data-key="5" aria-label="5">5</button>
+        <button type="button" class="key" data-key="6" aria-label="6">6</button>
+        <button type="button" class="key" data-key="7" aria-label="7">7</button>
+        <button type="button" class="key" data-key="8" aria-label="8">8</button>
+        <button type="button" class="key" data-key="9" aria-label="9">9</button>
+        <span class="key key--blank" aria-hidden="true"></span>
+        <button type="button" class="key" data-key="0" aria-label="0">0</button>
+        <button type="button" class="key key--back" data-key="back" aria-label="Delete last digit">&larr;</button>
+      </div>
+      <p class="lock__hint" id="lock-hint"></p>
+    </div>
+  </section>
+
+  <!-- 4. THEATRE CURTAINS -->
+  <section class="scene scene--curtains" id="scene-curtains" aria-label="The curtains open">
+    <div class="stage-back" aria-hidden="true">
+      <div class="stage-spot"></div>
+      <div class="stage-floor"></div>
+      <div class="gold-age" id="gold-age"></div>
+      <div class="gold-sparks" id="gold-sparks"></div>
+    </div>
+    <div class="curtain curtain--l" id="curtain-l" aria-hidden="true"></div>
+    <div class="curtain curtain--r" id="curtain-r" aria-hidden="true"></div>
+    <div class="valance" aria-hidden="true"></div>
+  </section>
+
+  <!-- 5. CANDLES & CELEBRATION -->
+  <section class="scene scene--candle" id="scene-candle" aria-label="Happy birthday">
+    <div class="room-glow" id="room-glow" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="balloons" id="balloons" aria-hidden="true"></div>
+    <div class="candle-content">
+      <div class="candles" id="candles" aria-hidden="true"></div>
+      <h2 class="hb-title" id="hb-title" tabindex="-1"></h2>
+      <p class="hb-sub" id="hb-sub"></p>
+      <button class="btn btn--gold" id="candle-next" type="button"></button>
+    </div>
+  </section>
+
+  <!-- 6. HAPPY BIRTHDAY, SWEETY -->
+  <section class="scene scene--intro" id="scene-intro" aria-label="Happy birthday">
+    <div class="intro">
+      <div class="intro__copy">
+        <h1 class="intro__title" id="intro-title" tabindex="-1">
+          <span class="t1">Happy</span>
+          <span class="t2">Birthday</span>
+          <em class="t3" id="nickname"></em>
+        </h1>
+        <hr class="intro__rule">
+        <p class="intro__msg" data-text="introMessage"></p>
+        <button class="btn btn--ink" id="intro-next" type="button">
+          <span data-text="introButton"></span><span aria-hidden="true" class="btn__arrow">&rarr;</span>
+        </button>
+      </div>
+      <div class="loop" id="loop" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 7. THE INTERACTIVE CARD (gingham cover of the scrapbook) -->
+  <section class="scene scene--card" id="scene-card" aria-label="Your birthday card">
+    <button class="card-comp" id="card-btn" type="button" aria-label="Open your birthday scrapbook">
+      <span class="card-art" id="card-art"></span>
+      <span class="card-hint" data-text="cardHint"></span>
+    </button>
+    <div class="page-shade" aria-hidden="true"></div>
+  </section>
+
+  <!-- 8. SCRAPBOOK -->
+  <section class="scene scene--book" id="scene-book" aria-label="Memory scrapbook">
+    <div class="book" id="book">
+      <header class="book__head">
+        <h2 class="book__title" id="book-title" tabindex="-1" data-text="scrapbookTitle"></h2>
+        <p class="book__sub" data-text="scrapbookSubtitle"></p>
+        <span class="book__arrow" aria-hidden="true">&darr;</span>
+      </header>
+      <div class="memories" id="memories"></div>
+      <footer class="finale" id="finale">
+        <div class="finale__flowers" aria-hidden="true" id="finale-flowers"></div>
+        <p class="finale__main" data-text="finalMessage"></p>
+        <p class="finale__wish" data-text="closingWish"></p>
+        <p class="finale__sign"><span data-text="signature"></span><br><strong id="from"></strong></p>
+        <button class="btn btn--ghost" id="replay" type="button" data-text="replayButton"></button>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- Music control -->
+<button class="music" id="music-btn" type="button" aria-pressed="false" aria-label="Play music">
+  <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="music__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path class="i-play" d="M8 5.5v13l11-6.5z"/>
+    <path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+  </svg>
+</button>
+<audio id="bgm" preload="none" loop></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;font-family:Georgia,serif">This little surprise needs JavaScript. Please open it in a regular browser.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
