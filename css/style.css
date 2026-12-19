@@ -17,10 +17,10 @@
   --velvet: #8e0f1f;
   --velvet-deep: #4d0610;
   --gingham: rgba(112, 156, 214, .42);
-
-  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-hand: "Caveat", "Bradley Hand", cursive;
+   
+  --font-script: "Emilys Candy", cursive;
+  --font-serif: "Emilys Candy", serif;
+  --font-hand: "Emilys Candy", cursive;
 
   --ease: cubic-bezier(.22, .8, .24, 1);
   --pad: max(16px, env(safe-area-inset-left, 0px));
