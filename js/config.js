@@ -93,5 +93,5 @@ window.BIRTHDAY_CONFIG = {
   },
 
   /* ---- Look ------------------------------------------------------------ */
-  scrapbookTheme: "blue"       // "blue" or "pink" gingham for the scrapbook page
+  scrapbookTheme: "pink"       // "blue" or "pink" gingham for the scrapbook page
 };
