@@ -7,8 +7,8 @@
 window.BIRTHDAY_CONFIG = {
 
   /* ---- Her ------------------------------------------------------------- */
-  nickname: "Sweety",          // shown on the "Happy Birthday ___" screen
-  age: "19",                   // the number on the curtains and the candles
+  nickname: "Vinni!!💗",          // shown on the "Happy Birthday ___" screen
+  age: "20",                   // the number on the curtains and the candles
 
   /* ---- The lock screen ------------------------------------------------- */
   password: "19",              // digits only. The number of dots follows its length.
