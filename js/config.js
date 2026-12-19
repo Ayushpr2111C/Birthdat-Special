@@ -17,7 +17,7 @@ window.BIRTHDAY_CONFIG = {
   /* ---- Music & sound --------------------------------------------------- */
   music: {
     src: "assets/audio/music.mp3",  // drop your MP3 here (or change the path)
-    volume: 0.55,                   // 0 to 1
+    volume: 1,                   // 0 to 1
     startOnFirstTap: true           // starts after her first tap (never before). false = only the button
   },
   soundEffects: true,          // soft chimes, wax crack, curtain swish...
