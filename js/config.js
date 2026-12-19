@@ -42,7 +42,7 @@ window.BIRTHDAY_CONFIG = {
       photo: "assets/photos/memory-01.jpg",
       heading: "Where it all began",
       caption: "add a date or place",
-      text: "I still remember how ordinary that day looked from the outside, and how it quietly turned into one of my favourites. Some people walk in and the whole room changes. You did that."
+      text: "I still remember how ordinary that day looked from the outside, and how it quietly turned into one of my favourites, where u told me that we were from the same school in our childhood🫠"
     },
     {
       photo: "assets/photos/memory-02.jpg",
